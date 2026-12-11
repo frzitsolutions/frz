@@ -1291,3 +1291,45 @@ html header .brand b[data-company-name]{color:#123c9a!important;-webkit-text-fil
 
 /* FRZ v72: bold, readable Bangladesh time */
 html body header .clock .bd-time-label,html body header .clock .bd-live-time{font-weight:800!important}
+
+/* FRZ v73: hero copy uses regular weight; keep the headline/tagline elegant, not bold. */
+.hero .copy h1,.hero .copy h1 em{font-weight:500!important}
+.hero .copy h3.tagline{font-weight:500!important}
+/* Inline AI illustration is self-contained and does not depend on a separate image file. */
+.ai-image-frame>.ai-hero-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.ai-image-frame:after{z-index:1}
+.ai-image-glow{z-index:2}
+.ai-live-pill,.ai-image-caption{z-index:3}
+
+/* FRZ v74: force the Bangladesh clock to the far LEFT on mobile.
+   This final override wins over older v70-v73 right/space-between rules. */
+@media (max-width:700px){
+  html body header .clock{
+    grid-area:time!important;
+    grid-column:1 / -1!important;
+    justify-self:stretch!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:4px 0 1px!important;
+    text-align:left!important;
+    gap:7px!important;
+  }
+  html body header .clock-heading{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    margin:0!important;
+    text-align:left!important;
+  }
+  html body header .clock #bd-live-time{
+    display:inline-block!important;
+    margin:0!important;
+    text-align:left!important;
+  }
+}
